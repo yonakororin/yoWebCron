@@ -2,32 +2,35 @@
 // 1. タブ切り替え機能
 // ==========================================
 function openTab(evt, tabName) {
-    let i, tabcontent, tablinks;
-    
     // 全てのタブコンテンツを非表示にする
-    tabcontent = document.getElementsByClassName("tab-content");
-    for (i = 0; i < tabcontent.length; i++) {
+    const tabcontent = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabcontent.length; i++) {
         tabcontent[i].style.display = "none";
     }
-    
+
     // 全てのタブボタンから active クラスを削除
-    tablinks = document.getElementsByClassName("tablinks");
-    for (i = 0; i < tablinks.length; i++) {
-        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    const tablinks = document.getElementsByClassName("tablinks");
+    for (let i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
     }
-    
+
     // 指定されたタブを表示
-    document.getElementById(tabName).style.display = "block";
-    
-    // evtがある場合（クリック時）は、そのボタンをactiveにする
-    if (evt) {
-        evt.currentTarget.className += " active";
+    const target = document.getElementById(tabName);
+    if (target) {
+        target.style.display = "block";
     } else {
-        // evtがない場合（初期ロード時）は、タブ名からボタンを探してactiveにする
-        const buttons = document.getElementsByClassName("tablinks");
-        for (let i = 0; i < buttons.length; i++) {
-            if (buttons[i].getAttribute('onclick').includes(tabName)) {
-                buttons[i].className += " active";
+        console.warn("Tab content not found:", tabName);
+        return;
+    }
+
+    // evtがある場合（クリック時）は、そのボタンをactiveにする
+    if (evt && evt.currentTarget) {
+        evt.currentTarget.classList.add("active");
+    } else {
+        // evtがない場合（初期ロード時）、該当するボタンを探してactiveにする
+        for (let i = 0; i < tablinks.length; i++) {
+            if (tablinks[i].getAttribute('onclick') && tablinks[i].getAttribute('onclick').includes(tabName)) {
+                tablinks[i].classList.add("active");
             }
         }
     }
@@ -46,11 +49,11 @@ function editEnvVar(button) {
     document.getElementById('env_name_input').value = name;
     document.getElementById('env_value_input').value = value;
     document.getElementById('env_desc_input').value = desc;
-    
+
     const btn = document.getElementById('env_submit_btn');
     btn.value = "更新";
-    
-    document.getElementById('env_settings').scrollIntoView({behavior: 'smooth'});
+
+    document.getElementById('env_settings').scrollIntoView({ behavior: 'smooth' });
 }
 
 // ラッパースクリプトの編集ボタンクリック時
@@ -62,12 +65,12 @@ function editWrapper(button) {
     document.getElementById('wrapper_name_input').value = name;
     document.getElementById('wrapper_value_input').value = value;
     document.getElementById('wrapper_desc_input').value = desc;
-    
+
     const btn = document.getElementById('wrapper_submit_btn');
     btn.value = "更新";
-    
+
     // 入力フォーム付近へスクロール
-    document.getElementById('wrapper_name_input').scrollIntoView({behavior: 'smooth', block: 'center'});
+    document.getElementById('wrapper_name_input').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 // ==========================================
@@ -78,7 +81,7 @@ const btn = document.getElementById("openManual");
 const span = document.getElementsByClassName("close-button")[0];
 const contentDiv = document.getElementById("manualContent");
 const manualFilePath = 'manual.md';
-let manualLoadedSuccessfully = false; 
+let manualLoadedSuccessfully = false;
 
 async function loadAndRenderManual() {
     try {
@@ -87,14 +90,14 @@ async function loadAndRenderManual() {
             throw new Error(`Failed to load ${manualFilePath}: ${response.statusText}`);
         }
         const markdownText = await response.text();
-        
+
         // marked.js が読み込まれている前提
         if (typeof marked !== 'undefined') {
             contentDiv.innerHTML = marked.parse(markdownText);
         } else {
             contentDiv.innerHTML = "<pre>" + markdownText + "</pre>";
         }
-        manualLoadedSuccessfully = true; 
+        manualLoadedSuccessfully = true;
     } catch (error) {
         console.error('Error loading or rendering manual:', error);
         contentDiv.innerHTML = '<p style="color: red;">マニュアルのロードに失敗しました。<br>' + error.message + '</p>';
@@ -102,7 +105,7 @@ async function loadAndRenderManual() {
 }
 
 if (btn) {
-    btn.onclick = function() {
+    btn.onclick = function () {
         modal.style.display = "block";
         if (!manualLoadedSuccessfully) {
             loadAndRenderManual();
@@ -111,12 +114,12 @@ if (btn) {
 }
 
 if (span) {
-    span.onclick = function() {
+    span.onclick = function () {
         modal.style.display = "none";
     }
 }
 
-window.onclick = function(event) {
+window.onclick = function (event) {
     if (event.target === modal) {
         modal.style.display = "none";
     }
@@ -156,7 +159,7 @@ async function updateJobStatuses() {
 // チェックボックスの状態に応じてタイマーを制御
 function togglePolling() {
     const toggle = document.getElementById('statusPollingToggle');
-    
+
     if (toggle && toggle.checked) {
         // ONの場合
         if (!pollingIntervalId) {
@@ -176,7 +179,7 @@ function togglePolling() {
 // 5. 初期化 & 絞り込み検索
 // ==========================================
 
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     // --- ポーリング初期化 ---
     const toggle = document.getElementById('statusPollingToggle');
     if (toggle) {
@@ -189,16 +192,16 @@ window.addEventListener('load', function() {
     const jobTable = document.getElementById("jobTable");
 
     if (searchInput && jobTable) {
-        searchInput.addEventListener('keyup', function() {
+        searchInput.addEventListener('keyup', function () {
             const rawInput = searchInput.value; // 大文字変換は後で行う
-            
+
             // 正規表現でトークンに分割
             // 1. [!！]?  -> 先頭に ! か ！ があってもよい
             // 2. "[^"]+" -> ダブルクォートで囲まれた文字列 (スペース許容)
             // 3. |       -> または
             // 4. [^\s]+  -> 空白以外の文字列 (通常の単語)
             const matches = rawInput.match(/([!！]?"[^"]+"|[^\s]+)/g) || [];
-            
+
             const rows = jobTable.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
 
             for (let i = 0; i < rows.length; i++) {
@@ -246,6 +249,33 @@ window.addEventListener('load', function() {
 
                 row.style.display = isMatch ? "" : "none";
             }
+        });
+    }
+    // ==========================================
+    // 6. User Dropdown Logic
+    // ==========================================
+    // ==========================================
+    // 6. User Dropdown Logic
+    // ==========================================
+    const userBtn = document.querySelector('.user-btn');
+    const dropdownContent = document.querySelector('.dropdown-content');
+
+    if (userBtn && dropdownContent) {
+        userBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dropdownContent.contains(e.target) && !userBtn.contains(e.target)) {
+                dropdownContent.classList.remove('show');
+            }
+        });
+
+        dropdownContent.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                dropdownContent.classList.remove('show');
+            });
         });
     }
 });
