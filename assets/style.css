@@ -1,0 +1,210 @@
+body { font-family: Arial, sans-serif; margin: 10px; background-color: #f4f4f9; }
+.container { margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+/* ヘッダー */
+.header-container { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; }
+h1 { color: #333; margin: 0; }
+.header-actions { display: flex; gap: 10px; }
+
+/* タブ */
+.tab { overflow: hidden; border: 1px solid #ccc; background-color: #f1f1f1; margin-bottom: -1px; border-radius: 4px 4px 0 0; }
+.tab button { background-color: inherit; float: left; border: none; outline: none; cursor: pointer; padding: 10px 20px; transition: 0.3s; font-size: 16px; }
+.tab button:hover { background-color: #ddd; }
+.tab button.active { background-color: #fff; border-top: 3px solid #007bff; border-left: 1px solid #ccc; border-right: 1px solid #ccc; border-bottom: none; padding-top: 7px; }
+.tab-content { display: none; padding: 20px; border: 1px solid #ccc; border-radius: 0 0 8px 8px; background-color: #fff; }
+.tab-content h2 { margin-top: 0; }
+
+/* ボタン類 */
+.manual-button { background-color: #007bff; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.apply-button { background-color: #fd7e14; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; white-space: nowrap; }
+.apply-button:hover { background-color: #e36209; }
+.back-button { background-color: #6c757d; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none; white-space: nowrap; display: inline-block; }
+.back-button:hover { background-color: #5a6268; }
+
+/* フォーム共通 */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.form-group input[type="text"], .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; display: block; }
+
+/* アクションボタンエリア */
+.form-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+.actions-left { display: flex; align-items: center; gap: 10px; }
+
+input[type="submit"] { background-color: #5cb85c; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+input[type="submit"]:hover { background-color: #4cae4c; }
+.delete-submit-button { background-color: #dc3545 !important; }
+.cancel-button { text-decoration: none; padding: 10px 15px; border-radius: 4px; font-size: 14px; background-color: #6c757d; color: white; display: inline-block; }
+
+/* 検索窓 */
+#searchKeyword { width: 100%; padding: 10px; border: 2px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 16px; margin-bottom: 5px; }
+
+/* テーブル */
+table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 14px; table-layout: fixed; }
+th, td { padding: 3px 8px; border: 1px solid #ddd; text-align: left; background-color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; vertical-align: top; }
+th { background-color: #f2f2f2; }
+/* ------------------------------------------------------- */
+/* ★ ジョブ一覧テーブルのカラム幅調整 ★ */
+/* ------------------------------------------------------- */
+
+/* 1. ID */
+table th:nth-child(1) { 
+    width: 40px; 
+    text-align: center; 
+}
+
+/* 3. スケジュール */
+table th:nth-child(2) { 
+    width: 70px; 
+}
+
+/* 4. コマンド (指定なし = 残りの幅をすべて使う) */
+table th:nth-child(3) { 
+    width: 300px; 
+}
+
+/* 5. 説明 (修正: 狭める) */
+/*
+table th:nth-child(5) { 
+    width: 300px; 
+}
+    */
+.selected-row { border-left: 5px solid #007bff; }
+tr.selected-row td { background-color: #e6f7ff !important; }
+.id-link { display: block; color: #007bff; text-decoration: none; margin: -3px -8px; padding: 3px 8px; height: 100%; box-sizing: border-box; text-align: center; font-weight: bold; }
+.id-link:hover { text-decoration: underline; background-color: transparent !important; }
+
+/* コードブロック (スクロール) */
+table code, .env-scrollable { 
+    display: block; width: 100%; overflow-x: auto; overflow-y: hidden; white-space: pre; 
+    padding: 0; margin: 0; background-color: transparent; border-radius: 0; 
+    text-overflow: clip; -ms-overflow-style: none; scrollbar-width: none; 
+}
+table code { background-color: #f8f8f8; border-radius: 2px; }
+table code::-webkit-scrollbar, .env-scrollable::-webkit-scrollbar { display: none; }
+
+/* 環境設定フォーム */
+.env-input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+#env_settings form input[type="text"] { width: auto !important; flex-grow: 1; }
+.env-input-group input[type="text"] { margin-bottom: 0; }
+.env-input-group input[type="submit"] { width: 120px; flex-shrink: 0; padding: 10px 0; margin-left: auto; }
+
+/* 環境変数テーブル */
+.env-table th:nth-child(1) { width: 80px; }
+.env-table th:nth-child(3) { width: 150px; }
+.env-table th:nth-child(4), .env-table td:nth-child(4) { width: 100px; text-align: center; vertical-align: middle; }
+.env-table td > form { margin: 0; padding: 0; border: none; display: inline; }
+
+input[type="submit"].delete-env-btn { background-color: #990000 !important; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+input[type="submit"].delete-env-btn:hover { background-color: #7a0000 !important; }
+
+.edit-env-btn { background-color: #007bff; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; margin-right: 5px; }
+.edit-env-btn:hover { background-color: #0056b3; }
+
+/* 設定セクション */
+.settings-section { background-color: #f9f9f9; padding: 15px; border: 1px solid #e0e0e0; border-radius: 4px; margin-bottom: 20px; }
+.settings-section h3 { margin-top: 0; font-size: 16px; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 15px; }
+.settings-form { display: flex; align-items: center; gap: 15px; }
+.settings-form label { font-weight: bold; }
+.settings-form input[type="text"] { width: 200px; margin-bottom: 0; }
+.settings-form input[type="submit"] { padding: 8px 15px; margin-bottom: 0; }
+
+/* メッセージ */
+.message { padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6fb; }
+
+/* モーダル */
+.modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.4); display: none; }
+.modal-content { background-color: #fefefe; padding: 20px; border: 1px solid #888; width: 80%; max-width: 800px; border-radius: 8px; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); max-height: 90vh; overflow-y: auto; }
+.close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+
+.var-env {
+    color: #0d6efd; /* 青系 */
+    font-weight: bold;
+}
+
+.var-wrapper {
+    color: #d63384; /* 赤紫系 (ラッパー用) */
+    font-weight: bold;
+}
+tr.disabled-row td {
+    /* 背景色を濃いめのグレーに変更 */
+    background-color: #d0d0d0 !important; 
+    /* 文字色は背景に合わせて少し濃く調整 */
+    color: #666666 !important;            
+}
+
+/* 無効化行内のコードブロックのスタイル */
+tr.disabled-row code {
+    /* コード背景を半透明の白にして馴染ませる */
+    background-color: rgba(255, 255, 255, 0.4) !important; 
+    color: #666666 !important;
+}
+
+/* 無効化行内の変数の色もグレー系に統一 */
+tr.disabled-row .var-env,
+tr.disabled-row .var-wrapper {
+    color: #555555 !important;
+    font-weight: normal;
+}
+
+/* ★ 重要: IDリンクだけはクリック可能に見えるよう青色を維持 ★ */
+tr.disabled-row .id-link {
+    color: #007bff !important; 
+    opacity: 1;
+    font-weight: bold;
+}
+
+/* テーブルを囲むラッパー */
+.job-table-wrapper {
+    display: block;        /* ブロック要素として表示 */
+    width: 100%;           /* 幅いっぱい */
+    max-height: 450px;     /* 高さ制限 (約10行分) */
+    
+    /* 縦方向にはみ出たらスクロールバーを表示 */
+    overflow-y: auto;
+    
+    /* 境界線 */
+    border: 1px solid #ddd;
+    border-top: none; /* 上の検索ボックス等との兼ね合い */
+    background-color: #fff; /* 背景色を白に */
+}
+
+/* ラッパー内のテーブル設定 */
+.job-table-wrapper table {
+    margin-top: 0;
+    width: 100%;
+    border-collapse: separate; /* stickyヘッダーのためにseparate */
+    border-spacing: 0;
+    border: none; /* ラッパー側に枠をつけるのでテーブル自体はなし */
+}
+
+/* ヘッダーを固定 (スクロールしてもついてくる) */
+.job-table-wrapper thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f2f2f2; /* 背景色必須（透けないように） */
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ccc;
+    box-shadow: 0 1px 0 #ccc;
+}
+
+/* カラム幅調整 */
+table th:nth-child(1) { width: 30px; text-align: center; } /* ID */
+table th:nth-child(2) { width: 40px; white-space: nowrap; } /* スケジュール */
+table th:nth-child(4) { width: 175px; }/* コマンド */
+table th:nth-child(5) { width: 120px; } /* 説明 */
+
+/* 枠線調整 (border-collapse: separate のため個別に指定) */
+.job-table-wrapper th, 
+.job-table-wrapper td {
+    border-left: none;
+    border-top: none;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+.job-table-wrapper th:last-child,
+.job-table-wrapper td:last-child {
+    border-right: none;
+}
