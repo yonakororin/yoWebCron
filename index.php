@@ -156,6 +156,8 @@ if (isset($_GET['edit_id'])) $current_tab = 'job_manager';
     <meta charset="UTF-8">
     <title>Cron ジョブ管理 (yoWebCron)</title>
     <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../shared/theme.css">
     <link rel="stylesheet" href="assets/style.css">
     <style>
         /* Extra override for highlighting in PHP function output */
@@ -169,6 +171,8 @@ if (isset($_GET['edit_id'])) $current_tab = 'job_manager';
            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <h1 style="font-size: 1.25rem; margin: 0; background: linear-gradient(to right, #d8b4fe, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">yoWebCron</h1>
         </div>
+        
+        <button class="theme-toggle" title="Toggle Theme"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
         
         <div class="user-dropdown">
             <div class="user-btn">
@@ -218,5 +222,6 @@ if (isset($_GET['edit_id'])) $current_tab = 'job_manager';
             openTab(null, currentTabId);
         });
     </script>
+    <script src="../shared/theme.js"></script>
 </body>
 </html>
